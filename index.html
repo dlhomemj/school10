@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>김미진 선생님의 교육과정 연구</title>
+    <meta name="description" content="김미진 선생님과 함께하는 교육과정 연구 및 학습자료 공유 플랫폼">
+    <link rel="stylesheet" href="style.css">
+    <!-- Boxicons for stylish icons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+</head>
+
+<body>
+    <!-- Animated Background Blobs -->
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>김미진 선생님의 교육과정 연구</h1>
+            <p>선생님과 학생이 함께 성장하는 배움의 공간입니다.<br>필요한 학습 자료를 쉽고 빠르게 찾아보세요.</p>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-container">
+            <form action="#" method="get" onsubmit="alert('준비 중인 기능입니다.'); return false;">
+                <div class="search-box">
+                    <input type="text" placeholder="어떤 자료를 찾고 계신가요? (예: 5학년 수학, 국어 활동지)" aria-label="자료 검색">
+                    <button type="submit" class="search-btn" aria-label="검색">
+                        <i class='bx bx-search'></i>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Main Navigation Grid -->
+        <nav class="grid-nav">
+            <!-- Card 1 -->
+            <div class="card" onclick="openModal('subject')">
+                <div class="card-icon"><i class='bx bx-book-open'></i></div>
+                <h3>교과 학습 자료</h3>
+                <p>학년별, 과목별 핵심 수업 자료와 활동지</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card" onclick="openModal('activity')">
+                <div class="card-icon"><i class='bx bx-palette'></i></div>
+                <h3>창의적 체험활동</h3>
+                <p>동아리, 봉사, 진로 활동을 위한 가이드</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card" onclick="openModal('evaluation')">
+                <div class="card-icon"><i class='bx bx-edit'></i></div>
+                <h3>평가/기록 자료</h3>
+                <p>수행평가 계획 및 과정 중심 평가 양식</p>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card" onclick="openModal('management')">
+                <div class="card-icon"><i class='bx bx-group'></i></div>
+                <h3>학급 운영</h3>
+                <p>학급 규칙, 상담 일지, 가정통신문 예시</p>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card" onclick="openModal('media')">
+                <div class="card-icon"><i class='bx bx-play-circle'></i></div>
+                <h3>멀티미디어</h3>
+                <p>수업에 바로 쓰는 동영상 및 이미지 자료</p>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="card" onclick="openModal('research')">
+                <div class="card-icon"><i class='bx bx-bulb'></i></div>
+                <h3>연구 게시판</h3>
+                <p>수업 나눔 및 교육과정 재구성 아이디어</p>
+            </div>
+        </nav>
+
+        <footer>
+            <p>&copy; 2026 김미진 선생님의 교육과정 연구. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Modal for Achievement Standards -->
+    <div id="standardModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">성취기준 제목</h2>
+            <div id="modalBody" class="modal-body">
+                <!-- Content will be injected (inserted) here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const standardsData = {
+            'subject': {
+                title: '교과 학습 자료 성취기준',
+                items: [
+                    '[6국01-01] 이야기의 흐름을 파악하고 이어질 내용을 상상하여 말한다.',
+                    '[6수01-03] 분수의 나눗셈 계산 원리를 이해하고 계산할 수 있다.',
+                    '[6사03-02] 일상생활에서 민주주의가 실천되는 사례를 찾아보고 민주적 의사결정 원리를 이해한다.'
+                ]
+            },
+            'activity': {
+                title: '창의적 체험활동 성취기준',
+                items: [
+                    '[자율] 공동체의 문제 해결을 위해 협력하고 자신의 역할을 책임감 있게 수행한다.',
+                    '[동아리] 흥미와 적성에 맞는 취미 생활이나 특기 활동에 지속적으로 참여한다.',
+                    '[봉사] 이웃과 지역 사회를 위한 나눔과 배려의 활동을 실천한다.'
+                ]
+            },
+            'evaluation': {
+                title: '평가 및 기록 성취기준',
+                items: [
+                    '학습의 결과뿐만 아니라 학습의 과정을 중시하여 평가한다.',
+                    '학생의 인지적 능력과 정의적 능력을 종합적으로 평가한다.',
+                    '평가 결과를 교수·학습 개선 및 학생 지도 자료로 활용한다.'
+                ]
+            },
+            'management': {
+                title: '학급 운영 목표 및 기준',
+                items: [
+                    '서로 존중하고 배려하는 행복한 학급 문화를 조성한다.',
+                    '규칙을 준수하고 민주적인 의사소통 과정을 생활화한다.',
+                    '안전하고 쾌적한 학습 환경을 유지한다.'
+                ]
+            },
+            'media': {
+                title: '멀티미디어 활용 기준',
+                items: [
+                    '디지털 도구를 활용하여 학습 내용을 창의적으로 표현한다.',
+                    '정보 윤리를 준수하며 올바른 정보를 탐색하고 활용한다.',
+                    '다양한 매체 자료를 비판적으로 분석하고 수용한다.'
+                ]
+            },
+            'research': {
+                title: '교육과정 연구 기준',
+                items: [
+                    '교육과정을 재구성하여 학생 중심의 수업을 설계한다.',
+                    '수업 나눔과 성찰을 통해 전문성을 신장한다.',
+                    '혁신적인 교수법을 연구하고 학교 현장에 적용한다.'
+                ]
+            }
+        };
+
+        function openModal(key) {
+            const modal = document.getElementById('standardModal');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+            const data = standardsData[key];
+
+            if (data) {
+                title.textContent = data.title;
+                body.innerHTML = '<ul>' + data.items.map(item => `<li>${item}</li>`).join('') + '</ul>';
+                modal.classList.add('show');
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('standardModal');
+            modal.classList.remove('show');
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function (event) {
+            const modal = document.getElementById('standardModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
